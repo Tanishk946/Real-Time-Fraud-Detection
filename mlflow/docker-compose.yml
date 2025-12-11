@@ -1,0 +1,11 @@
+version: '3.8'
+services:
+  mlflow:
+    image: mlfloworg/mlflow:2.7.1
+    environment:
+      - MLFLOW_TRACKING_URI=http://0.0.0.0:5000
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./mlruns:/mlflow/mlruns
+      - ./artifacts:/mlflow/artifacts
